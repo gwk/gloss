@@ -9,7 +9,9 @@
 source $GLOSS_DIR/zsh/keybindings.zsh
 
 setopt interactive_comments # Allows typing or pasting a comment into the interactive shell.
-setopt noclobber # Do not allow file overwrites with regular io redirects.
+# GLOSS_AGENT_SHELL marks a shell that serves a coding agent rather than a person at a terminal.
+# Agents write files with `>` and do not anticipate noclobber, so it is reserved for human shells.
+[[ -z $GLOSS_AGENT_SHELL ]] && setopt noclobber # Do not allow file overwrites with regular io redirects.
 setopt pipefail # Pipe failures cause processes to signal/terminate.
 
 setopt HIST_FIND_NO_DUPS # Do not display duplicates of a line previously found, even if the duplicates are not contiguous.
