@@ -12,3 +12,10 @@ fi
 
 
 alias venv-activate='source .venv/bin/activate'
+
+# Zed's hidden `--classic` flag opens a new window for a directory unless that exact project root is already open,
+# in which case it focuses the existing window. Files reuse the current window.
+# The flag is undocumented and could be removed.
+# Follow up: https://github.com/zed-industries/zed/pull/68018 (open as of 2026-12-08) adds a 'classic' setting
+# for the CLI default open behavior. If it merges, use that setting instead and drop this alias.
+alias zed='zed --classic'
