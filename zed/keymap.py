@@ -66,7 +66,7 @@ class Bindings:
 
 
 # Strict: fail loudly if Zed adds a key to the default keymap that `Bindings` does not model.
-transtructor = Transtructor(strict=True)
+transtructor = Transtructor(strict=True, sensitive=False)
 
 @transtructor.prefigure(Cmd)
 def prefigure_Cmd(class_:TypeForm[Any], input:Input, ctx:Ctx) -> Input:
