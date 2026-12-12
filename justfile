@@ -10,11 +10,11 @@ check: isort lint typecheck
 
 # Format Python imports.
 isort:
-  isort bin gen install keybindings zed
+  isort bin gen install keybindings themes zed
 
 # Lint Python sources.
 lint:
-  pyflakes bin gen install keybindings zed
+  pyflakes bin gen install keybindings themes zed
 
 link-claude-md:
   find . -name 'AGENTS.md' -print0 | xargs -0 -I {} sh -c 'ln -sf "$(basename {})" "$(dirname {})/CLAUDE.md"'

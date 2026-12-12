@@ -1,0 +1,36 @@
+# Dedicated to the public domain under CC0: https://creativecommons.org/publicdomain/zero/1.0/.
+
+build_dir := '../_build/themes'
+terminal_prefs := build_dir / 'terminal-prefs.plist'
+terminal_profile := build_dir / 'Gloss Black.terminal'
+
+
+# List all recipes; the default.
+list-recipes:
+  @just --list --unsorted
+
+# Rewrite the generated colors in the checked-in settings files.
+gen:
+  python3 gloss-black.py gen
+
+# Validate the Terminal profile structure against the system profiles, the checked-in profile and the live preferences.
+validate:
+  python3 gloss-black.py validate
+
+# Export the current Terminal preferences; run as the user who owns them.
+export-terminal-prefs:
+  mkdir -p {{build_dir}}
+  defaults export com.apple.Terminal {{terminal_prefs}}
+
+# Replace the checked-in Terminal JSON with a copy of a profile from the exported preferences.
+seed-terminal profile='Basic': export-terminal-prefs
+  python3 gloss-black.py seed-terminal -profile '{{profile}}' {{terminal_prefs}}
+
+# Write the Terminal profile into the current user's preferences, replacing any existing copy; restart Terminal afterwards.
+install-terminal: gen
+  python3 gloss-black.py install-terminal
+
+# Build a standalone `.terminal` profile file.
+build-terminal: gen
+  mkdir -p {{build_dir}}
+  python3 gloss-black.py build-terminal '{{terminal_profile}}'
